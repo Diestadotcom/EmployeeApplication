@@ -1,65 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-
+using System;
 
 namespace EmployeeNamespace
 {
     public class Employee
     {
-
-        private string empID;
-        private string fname;
-        private string lname;
-        private string pos;
-
+ 
+        public string ID { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Position { get; set; }
 
 
         public Employee()
         {
-            this.empID = "";
-            this.fname = "";
-            this.lname = "";
-            this.pos = "";
-
-
+            ID = string.Empty;
+            FirstName = string.Empty;
+            LastName = string.Empty;
+            Position = string.Empty;
         }
 
 
-        public Employee(string id, string fName, string lName, string pos)
+        public Employee(string id, string firstName, string lastName, string position)
         {
-            this.empID = id;
-            this.fname = fName;
-            this.lname = lName;
-            this.pos = pos;
-
-        }
-
-        public string ID
-        {
-            get { return this.empID; }
-            set { this.empID = value; }
-        }
-
-        public string FirstName
-        {
-            get { return this.fname; }
-            set { this.fname = value; }
-        }
-
-        public string LastName
-        {
-            get { return this.lname; }
-            set { this.lname = value; }
-        }
-
-        public string Position
-        {
-            get { return this.pos; }
-            set { this.pos = value; }
+            ID = id;
+            FirstName = firstName;
+            LastName = lastName;
+            Position = position;
         }
     }
 }
