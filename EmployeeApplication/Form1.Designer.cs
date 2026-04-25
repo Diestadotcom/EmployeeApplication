@@ -1,4 +1,4 @@
-﻿namespace EmployeeApplication
+namespace EmployeeApplication
 {
     partial class frmEmployeeDatabase
     {
