@@ -1,58 +1,80 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using EmployeeNamespace;
+
 namespace EmployeeApplication
 {
-        public partial class frmEmployeeDatabase : Form
+    public partial class frmEmployeeDatabase : Form
+    {
+        private List<Employee> employeeList = new List<Employee>();
+        private BindingSource bs = new BindingSource();
+
+        public frmEmployeeDatabase()
+        {
+            InitializeComponent();
+        }
+
+        private void frmEmployeeDatabase_Load(object sender, EventArgs e)
+        {
+    
+            bs.DataSource = employeeList;
+            dtf.DataSource = bs;
+
+
+            dtf.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dtf.AllowUserToAddRows = false;
+            dtf.ReadOnly = true;
+
+
+            dtf.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+            dtf.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            dtf.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.DarkBlue;
+            dtf.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.White;
+        }
+
+        private void subb_Click(object sender, EventArgs e)
         {
 
-            private List<Employee> employeeList = new List<Employee>();
-
-            public frmEmployeeDatabase()
+            if (string.IsNullOrWhiteSpace(empID.Text) ||
+                string.IsNullOrWhiteSpace(fname.Text) ||
+                string.IsNullOrWhiteSpace(lname.Text) ||
+                string.IsNullOrWhiteSpace(pos.Text))
             {
-                InitializeComponent();
+                MessageBox.Show("Please fill all fields!");
+                return;
             }
 
 
-              
-            private void button3_Click(object sender, EventArgs e)
-            {
+            Employee newEmployee = new Employee(
+                empID.Text,
+                fname.Text,
+                lname.Text,
+                pos.Text
+            );
+
+            employeeList.Add(newEmployee);
+
+ 
+            bs.ResetBindings(false);
+
+   
+            ClearFields();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            ClearFields();
+            dtf.ClearSelection();
+        }
+
+        private void ClearFields()
+        {
             empID.Clear();
             fname.Clear();
             lname.Clear();
             pos.Clear();
             empID.Focus();
-            dtf.ClearSelection();
-            }
-
-        private void subb_Click(object sender, EventArgs e)
-        {
-            Employee newEmployee = new Employee(
-                  empID.Text,
-                  fname.Text,
-                  lname.Text,
-                  pos.Text
-
-              );
-
-            employeeList.Add(newEmployee);
-
-            dtf.DataSource = null;
-            dtf.DataSource = employeeList;
-
-
-        }
-
-        private void frmEmployeeDatabase_Load(object sender, EventArgs e)
-        {
-
         }
 
         private void empID_TextChanged(object sender, EventArgs e)
@@ -62,4 +84,4 @@ namespace EmployeeApplication
     }
 }
 
-    
+
